@@ -1,0 +1,34 @@
+/* Colours are registered so the whole page can fade between finishes and between night and day. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #17120e; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #f8f1e4; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #c9bba6; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #ecdcbc; }
+
+:root {
+  --bg: #17120e;            /* espresso wall */
+  --ink: #f8f1e4;           /* porcelain */
+  --soft: #c9bba6;          /* warm grey text */
+  --accent: #ecdcbc;        /* cream leather */
+  --on-accent: #1b1510;
+  --glass: rgb(58 47 37 / .58);
+  --glass-edge: rgb(255 240 214 / .2);
+  --line: rgb(255 240 214 / .16);
+  --heart: #e2604a;
+
+  --sans: 'Mona Sans', system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --spring: linear(0, .009, .037 2.1%, .15 4.6%, .66 11.8%, .92 16.1%, 1.07 20.3%, 1.12 24.4%, 1.12 28%, 1.03 38.4%, .99 45.6%, .98 51%, 1);
+  --press: .14s;            /* button feedback */
+  --fast: .2s;              /* menus, toggles, pills */
+  --mid: .3s;               /* larger interface moves */
+  --slow: .7s;              /* scroll reveals, light changes */
+  --bar: 76px;
+  transition: --bg var(--slow) ease, --ink var(--slow) ease, --soft var(--slow) ease, --accent var(--slow) ease;
+}
+/* Finishes, matched to FINISHES in scripts/scene/scene.js */
+[data-finish='pearl'] { --bg: #151413; --accent: #f6f4ef; --soft: #c5c1ba; }
+[data-finish='oxblood'] { --bg: #180e0d; --accent: #f0d3bd; --soft: #ccb3a6; --glass: rgb(66 36 33 / .6); }
+[data-finish='green'] { --bg: #0f130f; --accent: #e3e2c0; --soft: #b9c0ae; --glass: rgb(38 52 42 / .6); }
+/* Lights fully up (the Journey section) */
+.is-day { --bg: #efe5d3; --ink: #211a14; --soft: #66584a; --accent: #2a211a; --on-accent: #f8f1e4; --glass: rgb(255 252 245 / .72); --glass-edge: rgb(255 255 255 / .9); --line: rgb(60 44 28 / .18); }
